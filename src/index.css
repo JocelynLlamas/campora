@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* #E9E5DA — Warm Sand (main bg) */
+    --background: 42 18% 88%;
+    /* #0F100E — Deep Black (text) */
+    --foreground: 96 5% 5%;
+    /* #DFE5E7 — Light Gray (cards) */
+    --card: 195 10% 91%;
+    --card-foreground: 96 5% 5%;
+    --popover: 195 10% 91%;
+    --popover-foreground: 96 5% 5%;
+    /* #4A5E54 — Campora Green */
+    --primary: 155 12% 33%;
+    --primary-foreground: 0 0% 100%;
+    /* #3A4D44 — Deep Sage */
+    --secondary: 155 14% 27%;
+    --secondary-foreground: 0 0% 100%;
+    /* Soft warm muted surface */
+    --muted: 42 12% 82%;
+    --muted-foreground: 155 8% 38%;
+    --accent: 155 12% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    /* Subtle warm borders */
+    --border: 155 8% 70%;
+    --input: 155 8% 70%;
+    --ring: 155 12% 33%;
+    --chart-1: 155 12% 33%;
+    --chart-2: 42 18% 55%;
+    --chart-3: 96 5% 5%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.25rem;
+
+    --font-inter: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --sidebar-background: 195 10% 91%;
+    --sidebar-foreground: 96 5% 5%;
+    --sidebar-primary: 155 12% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 155 12% 76%;
+    --sidebar-accent-foreground: 96 5% 5%;
+    --sidebar-border: 155 8% 70%;
+    --sidebar-ring: 155 12% 33%;
+  }
+
+  .dark {
+    --background: 42 18% 88%;
+    --foreground: 96 5% 5%;
+    --card: 195 10% 91%;
+    --card-foreground: 96 5% 5%;
+    --popover: 195 10% 91%;
+    --popover-foreground: 96 5% 5%;
+    --primary: 155 12% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 155 14% 27%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 42 12% 82%;
+    --muted-foreground: 155 8% 38%;
+    --accent: 155 12% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 155 8% 70%;
+    --input: 155 8% 70%;
+    --ring: 155 12% 33%;
+    --chart-1: 155 12% 33%;
+    --chart-2: 42 18% 55%;
+    --chart-3: 96 5% 5%;
+    --chart-4: 195 10% 55%;
+    --chart-5: 42 18% 45%;
+    --sidebar-background: 195 10% 91%;
+    --sidebar-foreground: 96 5% 5%;
+    --sidebar-primary: 155 12% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 155 12% 76%;
+    --sidebar-accent-foreground: 96 5% 5%;
+    --sidebar-border: 155 8% 70%;
+    --sidebar-ring: 155 12% 33%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(42 18% 88%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(155 12% 55%);
+  border-radius: 2px;
+}
+
+/* Topographic animation */
+@keyframes topoFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 1000;
+  }
+}
+
+@keyframes fadeReveal {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatSoft {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-topo-flow {
+  animation: topoFlow 30s linear infinite;
+}
+
+.animate-fade-reveal {
+  animation: fadeReveal 0.8s ease-out forwards;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.animate-float-soft {
+  animation: floatSoft 6s ease-in-out infinite;
+}
+
+/* Selection colors */
+::selection {
+  background: hsl(155 12% 33% / 0.25);
+  color: hsl(96 5% 5%);
+}
