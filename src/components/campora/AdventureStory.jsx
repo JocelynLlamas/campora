@@ -31,43 +31,44 @@ export default function AdventureStory({ campImage, lakeImage }) {
                     <div className="lg:col-span-5 order-2 lg:order-1">
                         <AnimatedSection>
                             <span className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase">
-                                Route // 2026 Expedition Series
+                                Ruta // Serie Campora 2026
                             </span>
                             <h2 className="mt-4 font-inter font-bold text-glacial text-3xl md:text-4xl xl:text-5xl tracking-tight leading-[1.1]">
-                                The Cartography of<br />
-                                <span className="text-primary">the Human Spirit</span>
+                                La ruta también<br />
+                                <span className="text-primary">cuenta una historia</span>
                             </h2>
                             <p className="mt-6 font-inter font-light text-base text-muted-foreground leading-[1.7]">
-                                Every route carved into the earth tells a story of those who walked before.
-                                We don't just make gear — we build the bridge between aspiration and altitude,
-                                between the known world and the uncharted ridgeline.
+                                Cada camino guarda algo distinto: el silencio del bosque, el sonido del agua,
+                                el frío de la mañana y esa sensación de volver a conectar con lo esencial.
                             </p>
+
                             <p className="mt-4 font-inter font-light text-base text-muted-foreground leading-[1.7]">
-                                Our 2026 Expedition Series was born from 18 months of field research across
-                                the Karakoram, Patagonia, and the Arctic Circle.
+                                En Campora creemos que salir no se trata solo de llegar más lejos, sino de vivir
+                                mejor cada momento afuera: preparar el campamento, seguir la ruta y compartir
+                                historias bajo el cielo abierto.
                             </p>
                             <div className="mt-8 flex items-center gap-8">
                                 <div>
                                     <span className="block font-inter font-bold text-2xl text-glacial">14</span>
-                                    <span className="font-mono text-[10px] tracking-widest text-muted-foreground">ENVIRONMENTS</span>
+                                    <span className="font-mono text-[10px] tracking-widest text-muted-foreground">RUTAS</span>
                                 </div>
                                 <div className="w-px h-10 bg-copper/30" />
                                 <div>
                                     <span className="block font-inter font-bold text-2xl text-glacial">-40°C</span>
-                                    <span className="font-mono text-[10px] tracking-widest text-muted-foreground">MIN TESTED</span>
+                                    <span className="font-mono text-[10px] tracking-widest text-muted-foreground">TEMP. MÍNIMA</span>
                                 </div>
                                 <div className="w-px h-10 bg-copper/30" />
                                 <div>
                                     <span className="block font-inter font-bold text-2xl text-glacial">8,200m</span>
-                                    <span className="font-mono text-[10px] tracking-widest text-muted-foreground">MAX ALTITUDE</span>
+                                    <span className="font-mono text-[10px] tracking-widest text-muted-foreground">ALTURA MÁX.</span>
                                 </div>
                             </div>
-                            <a
+                            {/* <a
                                 href="#"
                                 className="inline-flex items-center gap-3 mt-10 bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 font-mono text-[11px] tracking-[0.2em] uppercase transition-all duration-300"
                             >
-                                Explore Route
-                            </a>
+                                Explorar ruta
+                            </a> */}
                         </AnimatedSection>
                     </div>
 
@@ -92,7 +93,7 @@ export default function AdventureStory({ campImage, lakeImage }) {
                                         className="w-full aspect-[16/9] object-cover"
                                     />
                                     <div className="absolute bottom-3 left-3 font-mono text-[9px] tracking-widest text-glacial/40">
-                                        BASECAMP // 4,200M
+                                        CAMPAMENTO // 4,200M
                                     </div>
                                 </motion.div>
                             </div>

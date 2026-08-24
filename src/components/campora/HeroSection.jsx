@@ -145,15 +145,18 @@ export default function HeroSection({ heroImage }) {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative h-screen min-h-[700px] overflow-hidden bg-forest">
+        <section
+            ref={containerRef}
+            className="relative h-screen min-h-[700px] overflow-hidden bg-forest select-none cursor-default"
+        >
             <audio ref={audioRef} src={audio} preload="auto" loop />
 
             <button
                 type="button"
                 onClick={toggleNatureSound}
-                className="fixed bottom-6 right-6 z-50 rounded-full bg-sand/20 backdrop-blur-md px-4 py-2 text-sand text-xs font-mono tracking-widest"
+                className="fixed bottom-6 right-6 z-50 rounded-full bg-sand/20 backdrop-blur-md px-4 py-2 text-sand text-xs font-mono tracking-widest cursor-pointer"
             >
-                {isSoundPlaying ? "AMBIENT OFF" : "AMBIENT ON"}
+                {isSoundPlaying ? "SONIDO OFF" : "SONIDO ON"}
             </button>
             {/* Background Image with Parallax */}
             <motion.div
@@ -179,7 +182,7 @@ export default function HeroSection({ heroImage }) {
             {/* Content */}
             <div className="relative z-10 h-full flex flex-col justify-end px-6 md:px-[8vw] pb-16 md:pb-24">
                 <CoordinateLabel
-                    section="USER_LOCATION"
+                    section="LOCACIÓN_ACTUAL"
                     coordinates={
                         userCoordinates
                             ? `${Math.abs(userCoordinates.latitude).toFixed(4)}° ${userCoordinates.latitude >= 0 ? "N" : "S"
@@ -198,10 +201,10 @@ export default function HeroSection({ heroImage }) {
                         transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
                     >
                         <h1 className="font-inter font-bold text-sand leading-[0.9] tracking-tight">
-                            <span className="block text-[clamp(2.5rem,8vw,7rem)]">EQUIP FOR</span>
+                            <span className="block text-[clamp(2.5rem,8vw,7rem)]">EXPLORA</span>
                             <span className="block text-[clamp(2.5rem,8vw,7rem)]">
-                                THE{' '}
-                                <span className="text-primary">UNKNOWN</span>
+                                CONÉCTATE{' '}
+                                <span className="text-primary">VIVE</span>
                             </span>
                         </h1>
                     </motion.div>
@@ -212,7 +215,7 @@ export default function HeroSection({ heroImage }) {
                         transition={{ duration: 0.8, delay: 0.7 }}
                         className="mt-6 md:mt-8 max-w-lg text-base md:text-lg font-inter font-light text-sand/80 leading-relaxed"
                     >
-                        Technical gear engineered for the elements. Where precision meets the wild.
+                        Equipo outdoor pensado para acompañarte en cada ruta, cada pausa y cada momento bajo el cielo abierto.
                     </motion.p>
 
                     {/* CTA Buttons */}
@@ -222,17 +225,23 @@ export default function HeroSection({ heroImage }) {
                         transition={{ duration: 0.8, delay: 1 }}
                         className="mt-8 md:mt-10 flex flex-wrap items-center gap-4"
                     >
-                        <a
-                            href="#products"
-                            className="group relative inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 font-mono text-[11px] tracking-[0.2em] uppercase transition-all duration-300"
+                        <button
+                            type="button"
+                            onClick={() => {
+                                document.getElementById("products")?.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start",
+                                });
+                            }}
+                            className="group relative inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 font-mono text-[11px] tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer"
                         >
-                            Explore Gear
+                            Explorar Equipo
                             <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-                        </a>
-                        <button className="group inline-flex items-center gap-3 border border-sand/40 hover:border-sand/40 text-sand/80 hover:text-sand px-8 py-4 font-mono text-[11px] tracking-[0.2em] uppercase transition-all duration-300">
-                            <Play className="w-3.5 h-3.5" />
-                            Watch Film
                         </button>
+                        {/* <button className="group inline-flex items-center gap-3 border border-sand/40 hover:border-sand/40 text-sand/80 hover:text-sand px-8 py-4 font-mono text-[11px] tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer">
+                            <Play className="w-3.5 h-3.5" />
+                            Ver Historia
+                        </button> */}
                     </motion.div>
                 </div>
 
@@ -279,7 +288,7 @@ export default function HeroSection({ heroImage }) {
                         </span>
                     </div>
 
-                    <div className="ml-auto text-sand">SCROLL TO EXPLORE ↓</div>
+                    <div className="ml-auto text-sand">DESLIZA PARA EXPLORAR ↓</div>
                 </motion.div>
             </div>
         </section>

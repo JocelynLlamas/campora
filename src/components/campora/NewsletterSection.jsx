@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+// import { useState } from 'react';
+// import { motion } from 'framer-motion';
+// import { ArrowRight, Check } from 'lucide-react';
 import AnimatedSection from './AnimatedSection';
 import CoordinateLabel from './CoordinateLabel';
 import TopographicBg from './TopographicBg';
 
 export default function NewsletterSection() {
-    const [email, setEmail] = useState('');
-    const [submitted, setSubmitted] = useState(false);
+    // const [email, setEmail] = useState('');
+    // const [submitted, setSubmitted] = useState(false);
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (email) setSubmitted(true);
-    };
+    // const handleSubmit = (e) => {
+    //     e.preventDefault();
+    //     if (email) setSubmitted(true);
+    // };
 
     return (
-        <section className="relative py-24 md:py-36 bg-basalt overflow-hidden">
+        <section className="relative py-24 md:py-36 bg-basalt overflow-hidden select-none cursor-default">
             <TopographicBg opacity={0.04} />
 
             <div className="relative z-10 px-6 md:px-[8vw]">
@@ -23,19 +23,21 @@ export default function NewsletterSection() {
                     <AnimatedSection>
                         <CoordinateLabel
                             section="SEC_06"
-                            coordinates="SIGNAL // SUBSCRIBE"
+                            coordinates="SEÑAL // SUSCRÍBETE"
                             className="justify-center mb-6"
                         />
+
                         <h2 className="font-inter font-bold text-glacial text-3xl md:text-5xl tracking-tight">
-                            Join the <span className="text-primary">Expedition</span>
+                            Únete a la <span className="text-primary">expedición</span>
                         </h2>
+
                         <p className="mt-4 font-inter font-light text-base text-muted-foreground leading-relaxed max-w-md mx-auto">
-                            Field dispatches, gear drops, and route intelligence.
-                            Delivered to your basecamp.
+                            Historias de ruta, nuevos productos y consejos para tus próximas salidas.
+                            Directo a tu campamento.
                         </p>
                     </AnimatedSection>
 
-                    <AnimatedSection delay={0.2}>
+                    {/* <AnimatedSection delay={0.2}>
                         <form onSubmit={handleSubmit} className="mt-10 relative">
                             {!submitted ? (
                                 <div className="flex flex-col sm:flex-row items-stretch gap-3">
@@ -45,7 +47,7 @@ export default function NewsletterSection() {
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
                                             placeholder="your@email.com"
-                                            className="w-full bg-transparent border border-copper/30 text-glacial font-mono text-sm tracking-wider px-5 py-4 placeholder:text-muted-foreground focus:outline-none focus:border-primary/60 transition-colors duration-300"
+                                            className="w-full bg-transparent border border-copper/30 text-glacial font-mono text-sm tracking-wider px-5 py-4 placeholder:text-muted-foreground focus:outline-none focus:border-primary/60 transition-colors duration-300 select-text cursor-text"
                                         />
                                     </div>
                                     <button
@@ -72,7 +74,7 @@ export default function NewsletterSection() {
                         <p className="mt-4 font-mono text-[10px] tracking-widest text-muted-foreground">
                             NO SPAM. UNSUBSCRIBE ANYTIME. DISPATCHED MONTHLY.
                         </p>
-                    </AnimatedSection>
+                    </AnimatedSection> */}
                 </div>
             </div>
         </section>

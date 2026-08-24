@@ -5,7 +5,7 @@ import FeaturedCollections from '../components/campora/FeaturedCollections';
 import CategoryBrowser from '../components/campora/CategoryBrowser';
 import AdventureStory from '../components/campora/AdventureStory';
 import ParallaxBanner from '../components/campora/ParallaxBanner';
-import TestimonialSection from '../components/campora/TestimonialSection';
+// import TestimonialSection from '../components/campora/TestimonialSection';
 import NewsletterSection from '../components/campora/NewsletterSection';
 import Footer from '../components/campora/Footer';
 import { CATALOG_IMAGES } from '../lib/productData';
@@ -45,7 +45,7 @@ export default function Landing() {
                 subtitle="Expedition Series // Field Tested"
             />
 
-            <TestimonialSection />
+            {/* <TestimonialSection /> */}
 
             <NewsletterSection />
 

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-const WORDS = ['ENDURANCE', '·', 'INTEGRITY', '·', 'SILENCE', '·', 'ALTITUDE', '·'];
+const WORDS = ['EXPLORA', '·', 'RESISTE', '·', 'DESCONECTA', '·', 'VUELVE AFUERA', '·'];
 
 function MarqueeTrack({ reverse = false }) {
     const items = [...WORDS, ...WORDS, ...WORDS, ...WORDS];
@@ -20,8 +20,8 @@ function MarqueeTrack({ reverse = false }) {
                 <span
                     key={i}
                     className={`inline-block ${word === '·'
-                            ? 'text-primary text-xl px-6'
-                            : 'font-inter font-bold tracking-[0.2em] text-sm md:text-base text-glacial/30 hover:text-glacial/60 transition-colors duration-500 cursor-default px-6'
+                        ? 'text-primary text-xl px-6'
+                        : 'font-inter font-bold tracking-[0.2em] text-sm md:text-base text-glacial/30 hover:text-glacial/60 transition-colors duration-500 cursor-default px-6'
                         }`}
                 >
                     {word}

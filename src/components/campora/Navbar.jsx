@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ShoppingBag, Search, Mountain } from 'lucide-react';
+import { Menu, X, ShoppingBag, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../lib/CartContext';
+import logo from "../../assets/logoOficial.png";
 
 const navLinks = [
     { label: 'Collections', href: '/catalog/all' },
@@ -29,17 +30,26 @@ export default function Navbar() {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-                        ? 'bg-basalt/90 backdrop-blur-xl border-b border-copper/20'
-                        : 'bg-transparent'
+                    ? 'bg-basalt/90 backdrop-blur-xl border-b border-copper/20'
+                    : 'bg-transparent'
                     }`}
             >
                 <div className="mx-auto px-6 md:px-[8vw]">
                     <div className="flex items-center justify-between h-16 md:h-20">
                         {/* Logo */}
-                        <Link to="/" className="flex items-center gap-2.5 group">
-                            <Mountain className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                            <span className="font-inter font-semibold text-sm tracking-[0.25em] uppercase text-primary">
-                                Campora
+                        <Link
+                            to="/"
+                            className="flex items-center gap-3 group select-none cursor-pointer"
+                        >
+                            <img
+                                src={logo}
+                                alt="Campora"
+                                draggable="false"
+                                className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 select-none pointer-events-none"
+                            />
+
+                            <span className="font-inter font-semibold text-sm tracking-[0.25em] uppercase text-primary select-none pointer-events-none">
+                                CΛmpora
                             </span>
                         </Link>
 
@@ -49,7 +59,7 @@ export default function Navbar() {
                                 <Link
                                     key={link.label}
                                     to={link.href}
-                                    className="relative font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground hover:text-glacial transition-colors duration-300 group"
+                                    className="relative font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground hover:text-glacial transition-colors duration-300 group select-none cursor-pointer"
                                 >
                                     {link.label}
                                     <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
@@ -101,7 +111,7 @@ export default function Navbar() {
                     >
                         <div className="flex items-center justify-between px-6 h-16">
                             <span className="font-inter font-semibold text-sm tracking-[0.25em] uppercase text-sand">
-                                Campora
+                                CΛmpora
                             </span>
                             <button
                                 onClick={() => setIsOpen(false)}
